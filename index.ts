@@ -109,7 +109,8 @@ Deno.serve(async (req: Request) => {
     if (req.method !== 'POST') return new Response(JSON.stringify({ error: { http_code: 405, message: 'Method Not Allowed' } }), { status: 405, headers: response_headers })
     
     // 3. 获取手机号和验证码
-    const phone = event.user?.phone
+
+    const phone = event.sms?.phone
     const code = event.sms?.otp
     if (!phone || !code) return new Response(JSON.stringify({ error: { http_code: 400, message: 'Missing phone or otp code' } }), { status: 400, headers: response_headers })
     
